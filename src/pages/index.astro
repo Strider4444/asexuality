@@ -1,9 +1,9 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import AtAGlance from "@components/atAGlance.astro";
 import aceFlag from "@assets/images/AceFlagBlur.webp";
 import Faq from "@components/faq.astro";
 import Flags from "@components/flags.astro";
+import ComingSoon from "@components/comingSoon.astro";
 ---
 
 <Layout>
@@ -32,8 +32,8 @@ import Flags from "@components/flags.astro";
       </div>
     </div>
   </section>
-  <AtAGlance />
-  <Faq />
+  <!-- <AtAGlance /> -->
+   <ComingSoon/>
 </Layout>
 
 <style define:vars={{ flag: `url('${aceFlag.src}')` }}>
