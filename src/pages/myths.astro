@@ -46,7 +46,7 @@ import Card from "@components/mythCard.astro";
     display: grid;
     grid-template-columns: repeat(
       auto-fit,
-      minmax(max(350px, var(--columns)), 1fr)
+      minmax(max(min(350px, 100%), var(--columns)), 1fr)
     );
     gap: var(--num-m);
   }
