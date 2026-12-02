@@ -30,5 +30,10 @@ const { myth, fact } = Astro.props;
     background-color: var(--clr-primary);
     padding: var(--num-m);
     border-radius: var(--num-m);
+
+    @container (inline-size < 700px) {
+      padding: var(--num-s);
+      border-radius: var(--num-s);
+    }
   }
 </style>
