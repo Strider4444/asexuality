@@ -22,6 +22,7 @@ const { myth, fact } = Astro.props;
   h2,
   h3 {
     font-size: 1.4em;
+    color: var(--clr-text-accent);
   }
 
   .card {
@@ -30,6 +31,7 @@ const { myth, fact } = Astro.props;
     background-color: var(--clr-primary);
     padding: var(--num-m);
     border-radius: var(--num-m);
+    border: 1px solid oklch(from light-dark(black, white) l c h / 0.15);
 
     @container (inline-size < 700px) {
       padding: var(--num-s);
