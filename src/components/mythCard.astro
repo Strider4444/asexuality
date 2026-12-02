@@ -1,0 +1,35 @@
+---
+interface Props {
+  myth: string;
+  fact: string;
+}
+
+const { myth, fact } = Astro.props;
+---
+
+<div class="card">
+  <div>
+    <h2>Myth</h2>
+    <p>{myth}</p>
+  </div>
+  <div>
+    <h3>Fact</h3>
+    <p>{fact}</p>
+  </div>
+</div>
+
+<style>
+  h2,
+  h3 {
+    font-size: 1.4em;
+  }
+
+  .card {
+    display: grid;
+    row-gap: var(--num-s);
+    background-color: var(--clr-primary);
+    padding: var(--num-m);
+    border-radius: var(--num-m);
+    inline-size: 100%;
+  }
+</style>
