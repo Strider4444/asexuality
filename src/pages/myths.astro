@@ -1,9 +1,45 @@
 ---
 import Layout from "@layouts/Layout.astro";
+import Card from "@components/mythCard.astro";
 ---
 
 <Layout>
   <section>
-    <h1 style="text-align: center;">Myths about asexuality</h1>
+    <div>
+      <h1 style="text-align: center;">Myths about asexuality</h1>
+      <div class="myths">
+        <Card
+          myth="You can't be asexual if you have a partner or want to be in a relationship"
+          fact="Asexual people might want to pursue a relationship"
+        />
+        <Card
+          myth="Asexuality is the same as abstinence"
+          fact="Asexuality is a lack of sexual attraction towards others and not a choice, whereas abstinance is a conscious choice to refrain from indulging in one's desire"
+        />
+        <Card
+          myth="Asexuality happens because of trauma"
+          fact="While this may be true in some cases, in many others one's asexuality is simply a natural occurence"
+        />
+        <Card
+          myth="Asexual people have little knowledge about sex"
+          fact="Many asexual people have sexual education and have the same base understanding of sex as an allosexual person"
+        />
+        <Card
+          myth="Asexual people don't want to have sex at all"
+          fact="For some asexual people this is true, however many others do want to participate in sexual activities even if they lack the particular attraction"
+        />
+        <Card
+          myth="Asexual people don't want a family or kids"
+          fact="Asexual people may want to have a family or even children just like an allosexual person, the lack of sexual attraction does not diminish other feelings and wants"
+        />
+      </div>
+    </div>
   </section>
 </Layout>
+
+<style>
+  .myths {
+    display: grid;
+    gap: var(--num-m);
+  }
+</style>
