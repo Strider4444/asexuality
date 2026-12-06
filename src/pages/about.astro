@@ -7,43 +7,75 @@ import Layout from "@layouts/Layout.astro";
     <div>
       <h1>Our vision</h1>
       <p>
-        It took us quite a bit to figure out what asexuality really is and if that label fit us; that is why we made this web page.
-        Our goal is to have a site where all information surrounding asexuality is easily structured, making asexuality more accessible.
-        To achieve this goal we would love to hear some feedback from you if you have any ideas how we could improve this website.
+        It took us quite a bit to figure out what asexuality really is and if
+        that label fit us; that is why we made this web page. Our goal is to
+        have a site where all information surrounding asexuality is easily
+        structured, making asexuality more accessible. To achieve this goal we
+        would love to hear some feedback from you if you have any ideas how we
+        could improve this website.
       </p>
-      <h1>Who we are</h1>
-      <h2>Strider:</h2>
-      <p>
-        Hiii, I'm Strider, the owner of this website. My goal is first and foremost to make you smile, and help you gain a clear vision about what asexuality is.
-        Currently I'm studying to become a developer in IT, my ultimate goal is to make fun games for you to play! If that sounds interesting go and check out my <a href="https://strider4444.itch.io/?ref=asexuality.ch" target="_blank">itch.io</a> page
-      </p>
-      <h2>Kani:</h2>
-      <p>
-        Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat,
-        sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
-        Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.
-        At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
-      </p>
+      <h2>Who we are</h2>
+      <div class="names">
+        <div>
+          <p class="name">Strider:</p>
+          <p>
+            Hiii, I'm Strider, the owner of this website. My goal is first and
+            foremost to make you smile, and help you gain a clear vision about
+            what asexuality is. Currently I'm studying to become a developer in
+            IT, my ultimate goal is to make fun games for you to play! If that
+            sounds interesting go and check out my{" "}
+            <a
+              href="https://strider4444.itch.io/?ref=asexuality.ch"
+              target="_blank"
+            >
+              itch.io
+            </a>{" "}
+            page
+          </p>
+        </div>
+        <div>
+          <p class="name">Kani:</p>
+          <p>
+            Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam
+            nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam
+            erat, sed diam voluptua. At vero eos et accusam et justo duo dolores
+            et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est
+            Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur
+            sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore
+            et dolore magna aliquyam erat, sed diam voluptua. At vero eos et
+            accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren,
+            no sea takimata sanctus est Lorem ipsum dolor sit amet.
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 </Layout>
 
 <style>
-  p {
-    width: 75%;
-  }
-
-  h1 {
-      font-size: 3em;
-      color: var(--clr-text-accent);
-      padding-bottom: var(--num-l);
-      padding-top: var(--num-l);
+  h1,
+  h2 {
+    font-size: 3em;
+    color: var(--clr-text-accent);
+    padding-block: var(--num-l);
   }
 
   h2 {
-      font-size: 2em;
-      color: var(--clr-text-accent);
-      padding-bottom: var(--num-s);
-      padding-top: var(--num-s);
+    font-size: 2.25em;
+  }
+
+  .name {
+    color: var(--clr-text-accent);
+    font-size: 1.75em;
+  }
+
+  .names {
+    display: grid;
+    gap: var(--num-l);
+
+    > div {
+      display: grid;
+      gap: var(--num-s);
+    }
   }
 </style>
