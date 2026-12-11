@@ -112,7 +112,7 @@ import Layout from "@layouts/Layout.astro";
           Aro-Ace-Spektrum Schweiz
         </a>
       </details>
-      <p>Something missing, or you have a suggestion? Write us an email at <a href="mailto:info@asexuality.ch" target="_blank">info@asexuality.ch</a>, we'd love to hear from you!</p>
+      <p class="note" >Something missing, or you have a suggestion? Write us an email at <a href="mailto:info@asexuality.ch" target="_blank">info@asexuality.ch</a>, we'd love to hear from you!</p>
     </div>
   </section>
 </Layout>
@@ -128,5 +128,9 @@ import Layout from "@layouts/Layout.astro";
   div {
     display: grid;
     row-gap: var(--num-m);
+  }
+
+  .note {
+    padding-top: var(--num-m);
   }
 </style>
