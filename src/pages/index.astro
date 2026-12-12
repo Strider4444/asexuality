@@ -29,7 +29,9 @@ import Flags from "@components/flags.astro";
       </p>
     </div>
   </section>
-  <AtAGlance />
+  <section>
+    <AtAGlance />
+  </section>
   <Faq />
 </Layout>
 
@@ -51,7 +53,6 @@ import Flags from "@components/flags.astro";
   }
 
   .header-info {
-    max-inline-size: var(--inline-size);
     margin-inline: auto;
     gap: clamp(var(--num-m), 1em + 1vw, var(--num-l));
     padding: var(--num-xl) 0;
