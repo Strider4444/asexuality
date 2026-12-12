@@ -86,27 +86,3 @@ button {
   background-color: inherit;
   user-select: none;
 }
-
-details[open]::details-content {
-  padding: var(--num-m) var(--num-l);
-  display: grid;
-  gap: var(--num-m);
-  border: 1px solid var(--clr-accent);
-  border-radius: 0 0 var(--num-s) var(--num-s);
-}
-
-details[open] > summary {
-  border-radius: var(--num-s) var(--num-s) 0 0;
-  background-color: var(--clr-accent);
-}
-
-summary {
-  background-color: var(--clr-primary);
-  padding: var(--num-s) var(--num-m);
-  cursor: pointer;
-  font-family: Palatino;
-  font-size: 1.3em;
-  color: var(--clr-titles);
-  border-radius: var(--num-s);
-  user-select: none;
-}
