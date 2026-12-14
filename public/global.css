@@ -104,6 +104,10 @@ summary {
   }
 }
 
+details[open] summary {
+  border-bottom: 2px solid var(--clr-text-accent);
+}
+
 details[open]::details-content {
   padding: var(--num-m);
 }
