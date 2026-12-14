@@ -86,3 +86,28 @@ button {
   background-color: inherit;
   user-select: none;
 }
+
+summary {
+  position: relative;
+  user-select: none;
+  border-bottom: 2px solid rgb(255 255 255 / 0.2);
+  cursor: default;
+  padding: var(--num-m);
+  font-size: 1.3em;
+  list-style: none;
+
+  &::after {
+    content: "➤";
+    position: absolute;
+    right: 20px;
+    transition: rotate 0.2s;
+  }
+}
+
+details[open]::details-content {
+  padding: var(--num-m);
+}
+
+details[open] summary::after {
+  rotate: 45deg;
+}
