@@ -20,61 +20,61 @@ interface PodcastProps {
 
 const videos: Props[] = [
   {
-    link: "https://www.youtube.com/watch?v=6CjvQpEDw-A",
-    name: "7 types of attraction most people don't know exist (from an asexual)",
+    link: "6CjvQpEDw-A",
+    name: '<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/6CjvQpEDw-A?si=7cv3LwscL75A6Akp" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>',
   },
   {
-    link: "https://www.youtube.com/watch?v=qF1DTK4U1AM",
-    name: "Being Not Straigth - JaidenAnimations",
+    link: "qF1DTK4U1AM",
+    name: '<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/qF1DTK4U1AM?si=7cv3LwscL75A6Akp" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>',
   },
   {
-    link: "https://www.youtube.com/watch?v=ya0ZloRRWp4",
+    link: "ya0ZloRRWp4",
     name: "Libido vs sexual attraction | Slice of Ace",
   },
   {
-    link: "https://www.youtube.com/watch?v=yWf-Z1h_02c",
+    link: "yWf-Z1h_02c",
     name: "Romantic attraction is FAKE: a presentation",
   },
   {
-    link: "https://www.youtube.com/watch?v=MUUDzDRLRDI",
+    link: "MUUDzDRLRDI",
     name: "Asexuals and Sex",
   },
   {
-    link: "https://www.youtube.com/watch?v=VkGeJQMBjkY",
+    link: "VkGeJQMBjkY",
     name: "The AROACE Experience - a deep dive",
   },
   {
-    link: "https://www.youtube.com/watch?v=kBJKae5U3C8",
+    link: "kBJKae5U3C8",
     name: "Symbols of Asexuality | A Guide to Spotting Fellow Aces",
   },
   {
-    link: "https://www.youtube.com/watch?v=IyQKYsSJDw8",
+    link: "IyQKYsSJDw8",
     name: "Are You Asexual or Just Have Low Libido?",
   },
   {
-    link: "https://www.youtube.com/watch?app=desktop&v=gsW3VsraJqo",
+    link: "gsW3VsraJqo",
     name: "Amatonormativity",
   },
   {
-    link: "https://www.youtube.com/watch?v=b2v9pKUQVMI",
+    link: "b2v9pKUQVMI",
     name: "Asexual Starter Kit",
   },
 ];
 const films: Props[] = [
   {
-    link: "https://youtu.be/xhQt-7yI-wM?is=mBQ23OqtllbSVRFe",
+    link: "xhQt-7yI-wM",
     name: "Embrace | An Asexuality-Focused Animated Short Film",
   },
   {
-    link: "https://youtu.be/izBCS4t_caA?is=XSDQQHVg9u_k5Sm2",
+    link: "izBCS4t_caA",
     name: "Missing Parts (Asexuality Animatic for Exploring Thesis Possibilities)",
   },
   {
-    link: "https://youtu.be/ZemGK6cEUOE?is=YpTqhAau4LGmfpWc",
+    link: "ZemGK6cEUOE",
     name: "Asexual Story",
   },
   {
-    link: "https://www.youtube.com/watch?v=dqhgnfFi_e8",
+    link: "dqhgnfFi_e8",
     name: "It's Not You, It's Not Me. (Asexual Short Film)",
   },
 ];
@@ -146,22 +146,30 @@ const websites: Props[] = [
       <div>
         <h2>Youtube</h2>
         <div>
-          {videos.map((video) => (
-            <a href={video.link} target="_blank">
-              {video.name}
-            </a>
-          ))}
+          {videos.map((video) => <iframe
+            width="560"
+            height="315"
+            src={"https://www.youtube-nocookie.com/embed/" + video.link}
+            title="YouTube video player"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>)}
         </div>
       </div>
       <!-- Short Films -->
       <div>
         <h2>Short Films</h2>
         <div>
-          {films.map((film) => (
-            <a href={film.link} target="_blank">
-              {film.name}
-            </a>
-          ))}
+          {films.map((film) => <iframe
+            width="560"
+            height="315"
+            src={"https://www.youtube-nocookie.com/embed/" + film.link}
+            title="YouTube video player"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>)}
         </div>
       </div>
       <!-- Books -->
@@ -235,10 +243,11 @@ const websites: Props[] = [
     padding-block: var(--num-l);
     scroll-snap-type: x mandatory;
 
-    a {
-      flex-shrink: 0;
-      max-inline-size: 300px;
+    iframe {
+      block-size: 250px;
+      aspect-ratio: 16/9;
       scroll-snap-align: start;
+      border: 0;
     }
   }
 
