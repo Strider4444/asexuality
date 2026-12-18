@@ -141,52 +141,62 @@ const websites: Props[] = [
 
 <Layout>
   <section>
-    <div>
+    <div data-main>
       <h1>Resources</h1>
       <!-- Youtube -->
       <div>
         <h2>Youtube</h2>
-        {videos.map((video) => (
-          <a href={video.link} target="_blank">
-            {video.name}
-          </a>
-        ))}
+        <div>
+          {videos.map((video) => (
+            <a href={video.link} target="_blank">
+              {video.name}
+            </a>
+          ))}
+        </div>
       </div>
       <!-- Short Films -->
       <div>
         <h2>Short Films</h2>
-        {films.map((film) => (
-          <a href={film.link} target="_blank">
-            {film.name}
-          </a>
-        ))}
+        <div>
+          {films.map((film) => (
+            <a href={film.link} target="_blank">
+              {film.name}
+            </a>
+          ))}
+        </div>
       </div>
       <!-- Books -->
       <div>
         <h2>Books</h2>
-        {books.map((book) => (
-          <a href={book.link} target="_blank">
-            {book.name}
-          </a>
-        ))}
+        <div>
+          {books.map((book) => (
+            <a href={book.link} target="_blank">
+              {book.name}
+            </a>
+          ))}
+        </div>
       </div>
       <!-- Podcasts -->
       <div>
         <h2>Podcasts</h2>
-        {podcasts.map((pc) => (
-          <a href={pc.link} target="_blank">
-            {pc.name}
-          </a>
-        ))}
+        <div>
+          {podcasts.map((pc) => (
+            <a href={pc.link} target="_blank">
+              {pc.name}
+            </a>
+          ))}
+        </div>
       </div>
       <!-- Websites -->
       <div>
         <h2>Websites</h2>
-        {websites.map((site) => (
-          <a href={site.link} target="_blank">
-            {site.name}
-          </a>
-        ))}
+        <div>
+          {websites.map((site) => (
+            <a href={site.link} target="_blank">
+              {site.name}
+            </a>
+          ))}
+        </div>
       </div>
       <p class="note">
         Something missing, or you have a suggestion? Write us an email at{" "}
@@ -207,9 +217,30 @@ const websites: Props[] = [
     text-align: center;
   }
 
-  div {
+  h2 {
+    font-size: 2em;
+    color: var(--clr-titles);
+    text-decoration: 2px underline var(--clr-text-accent);
+    inline-size: 100%;
+  }
+
+  [data-main] {
     display: grid;
     row-gap: var(--num-m);
+  }
+
+  div:not([data-main]) > div {
+    display: flex;
+    gap: var(--num-l);
+    overflow: auto;
+    padding-block: var(--num-l);
+    scroll-snap-type: x mandatory;
+
+    a {
+      flex-shrink: 0;
+      max-inline-size: 300px;
+      scroll-snap-align: start;
+    }
   }
 
   .note {
