@@ -80,32 +80,32 @@ const films: Props[] = [
 ];
 const books: BookProps[] = [
   {
-    link: "https://openlibrary.org/books/OL40318343M/Ace_and_Aro_Journeys",
+    link: "OL40318343M",
     name: "Ace and Aro Journeys - The Ace and Aro Advocacy Project",
     category: "Non-Fiction",
   },
   {
-    link: "https://openlibrary.org/works/OL21692956W/Ace?edition=key%3A/books/OL31831203M",
+    link: "OL21692956W",
     name: "ACE - Angela Chen",
     category: "Non-Fiction",
   },
   {
-    link: "https://openlibrary.org/works/OL27134115W/Refusing_Compulsory_Sexuality?edition=key%3A/books/OL36834429M",
+    link: "OL27134115W",
     name: "Refusing Compulsory Sexuality - Sherronda Brown",
     category: "Non-Fiction",
   },
   {
-    link: "https://openlibrary.org/books/OL40321528M/Ace_Voices",
+    link: "OL40321528M",
     name: "Ace Voices - Eris Young",
     category: "Non-Fiction",
   },
   {
-    link: "https://openlibrary.org/books/OL38793044M/I_Am_Ace",
+    link: "OL38793044M",
     name: "I am Ace - Cody Daigle-Orians (Ace Dad)",
     category: "Non-Fiction",
   },
   {
-    link: "https://openlibrary.org/works/OL19993074W/The_invisible_orientation?edition=key%3A/books/OL27173185M",
+    link: "OL19993074W",
     name: "The Invisible Orientation - Julie Decker",
     category: "Non-Fiction",
   },
@@ -176,11 +176,11 @@ const websites: Props[] = [
       <div>
         <h2>Books</h2>
         <div>
-          {books.map((book) => (
-            <a href={book.link} target="_blank">
-              {book.name}
-            </a>
-          ))}
+          {books.map((book) => <iframe
+            width="165"
+            height="400"
+            src={`https://openlibrary.org/books/${book.link}/widget`}
+          ></iframe>)}
         </div>
       </div>
       <!-- Podcasts -->
