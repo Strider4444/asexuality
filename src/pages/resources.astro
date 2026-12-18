@@ -204,7 +204,7 @@ const websites: Props[] = [
         </div>
       </div>
       <!-- Websites -->
-      <div>
+      <div class="websites">
         <h2>Websites</h2>
         <div>
           {websites.map((site) => (
@@ -247,7 +247,7 @@ const websites: Props[] = [
 
   [data-main] {
     display: grid;
-    row-gap: var(--num-m);
+    row-gap: var(--num-l);
   }
 
   div:not([data-main]) > div {
@@ -266,6 +266,21 @@ const websites: Props[] = [
   .podcasts iframe {
     block-size: 352px;
     inline-size: auto;
+  }
+
+  .websites {
+    div {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    a {
+      background-color: var(--clr-primary);
+      padding: var(--num-m) var(--num-l);
+      border-radius: var(--num-s);
+      text-decoration: none;
+      border: 1px solid oklch(from var(--clr-text-accent) l c h / 0.3);
+    }
   }
 
   .note {
