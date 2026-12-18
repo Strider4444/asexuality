@@ -112,12 +112,12 @@ const books: BookProps[] = [
 ];
 const podcasts: PodcastProps[] = [
   {
-    link: "https://creators.spotify.com/pod/profile/allo-and-ace/episodes/001---Soul-Bonded---Asexual-Relationship-Podcast-e2i5gre",
+    link: "0waWQAiObgTcZY2XBVnx7H",
     name: "Allo and Ace podcast",
     category: "Audio Only",
   },
   {
-    link: "https://soundsfakepod.buzzsprout.com/",
+    link: "5z3G1urniqVGKCNZSQXhX0",
     name: "Sounds Fake but Okay",
     category: "Audio Only",
   },
@@ -143,7 +143,7 @@ const websites: Props[] = [
     <div data-main>
       <h1>Resources</h1>
       <!-- Youtube -->
-      <div>
+      <div class="videos">
         <h2>Youtube</h2>
         <div>
           {videos.map((video) => <iframe
@@ -158,7 +158,7 @@ const websites: Props[] = [
         </div>
       </div>
       <!-- Short Films -->
-      <div>
+      <div class="videos">
         <h2>Short Films</h2>
         <div>
           {films.map((film) => <iframe
@@ -184,14 +184,19 @@ const websites: Props[] = [
         </div>
       </div>
       <!-- Podcasts -->
-      <div>
+      <div class="podcasts">
         <h2>Podcasts</h2>
         <div>
-          {podcasts.map((pc) => (
-            <a href={pc.link} target="_blank">
-              {pc.name}
-            </a>
-          ))}
+          {podcasts.map((pc) => <iframe
+            data-testid="embed-iframe"
+            style="border-radius:12px"
+            src={`https://open.spotify.com/embed/show/${pc.link}`}
+            width="100%"
+            height="352"
+            allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+          ></iframe>)}
         </div>
       </div>
       <!-- Websites -->
@@ -231,6 +236,11 @@ const websites: Props[] = [
     inline-size: 100%;
   }
 
+  iframe {
+    border: 0;
+    scroll-snap-align: start;
+  }
+
   [data-main] {
     display: grid;
     row-gap: var(--num-m);
@@ -242,13 +252,16 @@ const websites: Props[] = [
     overflow: auto;
     padding-block: var(--num-l);
     scroll-snap-type: x mandatory;
+  }
 
-    iframe {
-      block-size: 250px;
-      aspect-ratio: 16/9;
-      scroll-snap-align: start;
-      border: 0;
-    }
+  .videos iframe {
+    block-size: 250px;
+    aspect-ratio: 16/9;
+  }
+
+  .podcasts iframe {
+    block-size: 352px;
+    inline-size: auto;
   }
 
   .note {
