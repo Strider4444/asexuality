@@ -1,6 +1,15 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import Image from "astro/components/Image.astro";
+import aceAndAro from "@assets/images/books/AceAndAroJourneys.webp";
+import ace from "@assets/images/books/ACE.webp";
+import aceVoices from "@assets/images/books/AceVoices.webp";
+import iAmAce from "@assets/images/books/IAmAce.webp";
+import refusingCompulsorySexuality from "@assets/images/books/RefusingCompulsorySexuality.webp";
+import theInvisibleOrientation from "@assets/images/books/TheInvisibleOrientation.webp";
+
+
+
+
 
 interface Props {
   link: string;
@@ -85,14 +94,14 @@ const books: BookProps[] = [
     name: "Ace and Aro Journeys",
     category: "Non-Fiction",
     cover:
-      "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fuk.jkp.com%2Fcdn%2Fshop%2Fproducts%2F9781839976384-original.jpg%3Fv%3D1769845903%26width%3D533&f=1&nofb=1&ipt=8bf4132f66539b5c5588d9c207cbf30b5968d30d5283709f34930c68fbcf9734&ipo=images",
+      `${aceAndAro.src}`,
     author: "The Ace and Aro Advocacy Project",
   },
   {
     link: "OL21692956W",
     name: "ACE",
     category: "Non-Fiction",
-    cover: "https://www.angelachen.org/img/ACEbookcover.jpeg",
+    cover: `${ace.src}`,
     author: "Angela Chen",
   },
   {
@@ -100,7 +109,7 @@ const books: BookProps[] = [
     name: "Refusing Compulsory Sexuality",
     category: "Non-Fiction",
     cover:
-      "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimages.thenile.io%2Fr1000%2F9781623177102.jpg&f=1&nofb=1&ipt=dae994e696ed4d0e84457aab48a18700735968906af8dcfe29544f8d7bc29376&ipo=images",
+      `${refusingCompulsorySexuality.src}`,
     author: "Sherronda Brown",
   },
   {
@@ -108,7 +117,7 @@ const books: BookProps[] = [
     name: "Ace Voices",
     category: "Non-Fiction",
     cover:
-      "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1657179834i/61405110.jpg",
+      `${aceVoices.src}`,
     author: "Eris Young",
   },
   {
@@ -116,7 +125,7 @@ const books: BookProps[] = [
     name: "I am Ace",
     category: "Non-Fiction",
     cover:
-      "https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.bibdsl.co.uk%2Fimagegallery2%2Fbds%2F202308%2F9781839972621.jpg&f=1&nofb=1&ipt=d642d912e29ad98c322c007f4de60f643b324b299ee9f89612107a0020eefee5&ipo=images",
+      `${iAmAce.src}`,
     author: "Cody Daigle-Orians",
   },
   {
@@ -124,7 +133,7 @@ const books: BookProps[] = [
     name: "The Invisible Orientation",
     category: "Non-Fiction",
     cover:
-      "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fmedia.s-bol.com%2F70B0Ay6xV32j%2FOYPPqrN%2F550x824.jpg&f=1&nofb=1&ipt=a129342db90482b186b7ab3e488c1eb1d9062a8de0229b5c85dcf71648047ec6&ipo=images",
+      `${theInvisibleOrientation.src}`,
     author: "Julie Decker",
   },
 ];
