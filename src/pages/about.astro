@@ -14,8 +14,11 @@ import Layout from "@layouts/Layout.astro";
         would love to hear some feedback from you! If you have any ideas how we
         could improve this website dont hesitate to send us an email at <a href="mailto:info@asexuality.ch">info@asexuality.ch</a> or join our <a href="https://discord.gg/ZkmeUBKqq7" target="_blank">discord community</a>.
       </p>
-      <h2>Who we are</h2>
-      <div class="names">
+    </div>
+  </section>
+  <section>
+    <div class="names">
+        <h2>Who we are</h2>
         <div>
           <p class="name">Strider:</p>
           <p>
@@ -43,7 +46,6 @@ import Layout from "@layouts/Layout.astro";
           </p>
         </div>
       </div>
-    </div>
   </section>
 </Layout>
 
@@ -69,6 +71,10 @@ import Layout from "@layouts/Layout.astro";
     font-size: 1.75em;
   }
 
+  p {
+    padding-bottom: var(--num-l);
+  }
+
   .names {
     display: grid;
     gap: var(--num-l);
@@ -81,5 +87,9 @@ import Layout from "@layouts/Layout.astro";
 
   a {
       color: var(--clr-text-accent);
+  }
+
+  .names {
+    background-color: var(--clr-primary);
   }
 </style>
