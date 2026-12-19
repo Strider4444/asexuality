@@ -278,7 +278,7 @@ const websites: Props[] = [
     gap: var(--num-l);
     overflow: auto;
     padding-block: var(--num-l);
-    scroll-snap-type: x mandatory;
+    scroll-snap-type: x proximity;
   }
 
   .videos iframe {
@@ -311,7 +311,7 @@ const websites: Props[] = [
     @media (prefers-color-scheme: light) {
       --_lightness: 90%;
     }
-    scroll-snap-type: x mandatory;
+    scroll-snap-type: x proximity;
 
     a {
       background:
