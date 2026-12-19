@@ -6,7 +6,6 @@ interface Props {
   link: string;
   name: string;
 }
-
 interface BookProps {
   link: string;
   name: string;
@@ -14,7 +13,6 @@ interface BookProps {
   cover: string;
   author: string;
 }
-
 interface PodcastProps {
   link: string;
   name: string;
@@ -119,7 +117,7 @@ const books: BookProps[] = [
     category: "Non-Fiction",
     cover:
       "https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.bibdsl.co.uk%2Fimagegallery2%2Fbds%2F202308%2F9781839972621.jpg&f=1&nofb=1&ipt=d642d912e29ad98c322c007f4de60f643b324b299ee9f89612107a0020eefee5&ipo=images",
-    author: "Cody Daigle-Orians (Ace Dad)",
+    author: "Cody Daigle-Orians",
   },
   {
     link: "OL19993074W",
@@ -205,6 +203,7 @@ const websites: Props[] = [
               style={`--bg: url(${book.cover})`}
             >
               <p class="book-name">{book.name}</p>
+              <p class="book-author">By: {book.author}</p>
               <p class="book-category">{book.category}</p>
             </a>
           ))}
@@ -308,18 +307,58 @@ const websites: Props[] = [
   }
 
   .books {
-    a {
-      block-size: 350px;
-      aspect-ratio: 1/1.5;
+    --_lightness: 0;
+    @media (prefers-color-scheme: light) {
+      --_lightness: 90%;
+    }
+    scroll-snap-type: x mandatory;
 
-      background-image: var(--bg);
+    a {
+      background:
+        linear-gradient(
+          to top,
+          oklch(from var(--clr-background) var(--_lightness) c h),
+          transparent
+        ),
+        var(--bg);
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
+      block-size: 350px;
+      aspect-ratio: 1/1.5;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      padding: var(--num-m);
+      scroll-snap-align: start;
+      text-decoration: none;
+    }
+
+    p {
+      color: var(--text-titles);
+
+      &:last-of-type {
+        margin-top: var(--num-s);
+        padding-top: var(--num-s);
+        border-top: 2px solid var(--clr-text-accent);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        text-shadow: 2px 2px 2px black;
+      }
+    }
+
+    .book-name {
+      font-size: 1.4em;
     }
   }
 
   .note {
     padding-top: var(--num-m);
+
+    a {
+      color: var(--clr-text-accent);
+    }
   }
 </style>
