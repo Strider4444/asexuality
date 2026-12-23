@@ -1,0 +1,57 @@
+<button class="button">
+  Light/Dark
+</button>
+
+<style>
+  button {
+    padding: var(--num-s) var(--num-m);
+    background-color: var(--clr-primary);
+    inline-size: fit-content;
+    border-radius: var(--num-s);
+    box-shadow:
+      inset 3px 3px 5px rgb(255 255 255 / 0.2),
+      3px 3px 5px rgb(0 0 0 / 0.5);
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      background-color: oklch(from var(--clr-primary) calc(l * 1.15) c h);
+      scale: 103%;
+    }
+  }
+</style>
+
+<script>
+  const button = document.querySelector(".button");
+  document.addEventListener("DOMContentLoaded", function(e) {
+    button?.addEventListener("click", function(e) { toggleTheme(e) });
+
+    if (button !== null){
+    if (sessionStorage.getItem("theme") === "light"){
+      button.textContent = "☽";
+    }else {
+      button.textContent = "☼";
+    }
+    }
+  });
+  
+  function toggleTheme(e: Event) {
+    const body = document.querySelector("body");
+    if (body !== null){
+    if (button !== null)
+    if (sessionStorage.getItem("theme") === "dark"){
+      body.style.colorScheme = "light";
+      sessionStorage.setItem("theme", "light")
+      button.textContent = "☽";
+      console.log(button?.textContent)
+    } else {
+      body.style.colorScheme = "dark";
+      sessionStorage.setItem("theme", "dark")
+      button.textContent = "☼";
+    }
+    }
+  }
+  
+  
+
+</script>
