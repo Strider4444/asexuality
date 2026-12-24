@@ -87,26 +87,31 @@ button {
   user-select: none;
 }
 
-details[open]::details-content {
-  padding: var(--num-m) var(--num-l);
-  display: grid;
-  gap: var(--num-m);
-  border: 1px solid var(--clr-accent);
-  border-radius: 0 0 var(--num-s) var(--num-s);
-}
-
-details[open] > summary {
-  border-radius: var(--num-s) var(--num-s) 0 0;
-  background-color: var(--clr-accent);
-}
-
 summary {
-  background-color: var(--clr-primary);
-  padding: var(--num-s) var(--num-m);
-  cursor: pointer;
-  font-family: Palatino;
-  font-size: 1.3em;
-  color: var(--clr-titles);
-  border-radius: var(--num-s);
+  position: relative;
   user-select: none;
+  border-bottom: 2px solid rgb(255 255 255 / 0.2);
+  cursor: default;
+  padding: var(--num-m);
+  font-size: 1.3em;
+  list-style: none;
+
+  &::after {
+    content: "➤";
+    position: absolute;
+    right: 20px;
+    transition: rotate 0.2s;
+  }
+}
+
+details[open] summary {
+  border-bottom: 2px solid var(--clr-text-accent);
+}
+
+details[open]::details-content {
+  padding: var(--num-m);
+}
+
+details[open] summary::after {
+  rotate: 45deg;
 }
