@@ -4,6 +4,18 @@ import Footer from "@components/footer.astro";
 import ThemeToggle from "@components/themeToggle.astro";
 ---
 
+<script>
+  const body = document.querySelector("body");
+  const navbar = document.createElement("Navbar");
+  let theme = sessionStorage.getItem("theme");
+  if (theme !== null) {
+    if (body !== null){
+      body.style.colorScheme = theme;
+    }
+  }
+  body.style.display = "block"
+</script>
+
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -12,7 +24,7 @@ import ThemeToggle from "@components/themeToggle.astro";
     <link rel="stylesheet" href="/global.css" />
     <title>Document</title>
   </head>
-  <body>
+  <body style="display: none">
     <Navbar />
     <ThemeToggle />
     <main>
@@ -21,14 +33,3 @@ import ThemeToggle from "@components/themeToggle.astro";
     <Footer />
   </body>
 </html>
-
-<script>
-  let theme = sessionStorage.getItem("theme");
-  if (theme !== null) {
-    const body = document.querySelector("body");
-  
-    if (body !== null){
-      body.style.colorScheme = theme;
-    }
-  }
-</script>
