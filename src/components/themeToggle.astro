@@ -1,57 +1,52 @@
-<button class="button">
-  ☼
+<button class="mode-toggle-switch">
+  <span class="mode-toggle-sun">☼</span>
+  <span class="mode-toggle-moon">☽</span>
 </button>
 
 <style>
   button {
-    padding: var(--num-s) var(--num-m);
-    background-color: var(--clr-primary);
-    inline-size: fit-content;
-    border-radius: var(--num-s);
-    box-shadow:
-      inset 3px 3px 5px rgb(255 255 255 / 0.2),
-      3px 3px 5px rgb(0 0 0 / 0.5);
-    text-decoration: none;
+    font-size: 1.75em;
+    display: grid;
+    place-items: center;
+  }
 
-    &:hover,
-    &:focus-visible {
-      background-color: oklch(from var(--clr-primary) calc(l * 1.15) c h);
-      scale: 103%;
+  body[data-theme="dark"] {
+    .mode-toggle-sun {
+      display: block;
+    }
+    .mode-toggle-moon {
+      display: none;
+    }
+  }
+
+  body[data-theme="light"] {
+    .mode-toggle-sun {
+      display: none;
+    }
+    .mode-toggle-moon {
+      display: block;
     }
   }
 </style>
 
 <script>
-  const button = document.querySelector(".button");
-  document.addEventListener("DOMContentLoaded", function(e) {
-    button?.addEventListener("click", function(e) { toggleTheme(e) });
-
-    if (button !== null){
-    if (sessionStorage.getItem("theme") === "light"){
-      button.textContent = "☽";
-    }else {
-      button.textContent = "☼";
-    }
-    }
-  });
-  
-  function toggleTheme(e: Event) {
+  document.addEventListener("DOMContentLoaded", () => {
+    const button = document.querySelector(".mode-toggle-switch");
     const body = document.querySelector("body");
-    if (body !== null){
-    if (button !== null)
-    if (sessionStorage.getItem("theme") === "dark"){
-      body.style.colorScheme = "light";
-      sessionStorage.setItem("theme", "light")
-      button.textContent = "☽";
-      console.log(button?.textContent)
-    } else {
-      body.style.colorScheme = "dark";
-      sessionStorage.setItem("theme", "dark")
-      button.textContent = "☼";
-    }
-    }
-  }
-  
-  
 
+    button?.addEventListener("click", () => {
+      const theme = sessionStorage.getItem("theme");
+
+      if (!body || !button) return false;
+
+      if (theme != "light") {
+        body.setAttribute("data-theme", "light");
+        sessionStorage.setItem("theme", "light");
+      }
+      if (theme != "dark") {
+        body.setAttribute("data-theme", "dark");
+        sessionStorage.setItem("theme", "dark");
+      }
+    });
+  });
 </script>
