@@ -23,7 +23,7 @@ import Footer from "@components/footer.astro";
     const body = document.querySelector("body");
     const theme = sessionStorage.getItem("theme");
     if (theme && body) {
-      body!.style.colorScheme = theme!;
+      body.setAttribute("data-theme", theme);
     }
   </script>
 </html>
