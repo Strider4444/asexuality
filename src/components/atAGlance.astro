@@ -2,63 +2,58 @@
 import LinkButton from "./linkButton.astro";
 ---
 
-<section>
-  <div>
-    <h2>At a glance</h2>
-    <div class="cards">
-      <div class="card">
-        <h3>Split Attraction Model</h3>
-        <p>
-          This is a framework that distinguishes between the different types of
-          attraction that one might feel. It communicates to us that attractions
-          don't always overlap with each other, so an asexual person might
-          experience other attractions, such as homoromantic attraction.
-        </p>
-      </div>
-      <div class="card">
-        <h3>Attraction Types</h3>
-        <p>
-          <b>Romantic</b>: THIS IS A PLACEHOLDER THIS IS A PLACEHOLDER THIS IS A
-          PLACEHOLDER
-        </p>
-        <p>
-          <b>Sexual</b>: THIS IS A PLACEHOLDER THIS IS A PLACEHOLDER THIS IS A
-          PLACEHOLDER
-        </p>
-        <p>
-          <b>Platonic</b>:THIS IS A PLACEHOLDER THIS IS A PLACEHOLDER THIS IS A
-          PLACEHOLDER
-        </p>
-      </div>
-      <div class="card">
-        <h3>Desire vs Attraction</h3>
-        <p>
-          <b>Attraction</b>: THIS IS A PLACEHOLDER THIS IS A PLACEHOLDER THIS IS
-          A PLACEHOLDER
-        </p>
-        <p>
-          <b>Desire</b>: THIS IS A PLACEHOLDER THIS IS A PLACEHOLDER THIS IS A
-          PLACEHOLDER
-        </p>
-      </div>
+<div>
+  <h2>At a glance</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Split Attraction Model</h3>
+      <p>
+        This is a framework that distinguishes between the different types of
+        attraction that one might feel. It communicates to us that attractions
+        don't always overlap with each other, so an asexual person might
+        experience other attractions, such as homoromantic attraction.
+      </p>
     </div>
-    <div class="more">
-      <p>There are many other terms to know about</p>
-      <LinkButton link="/terms">Learn More</LinkButton>
+    <div class="card">
+      <h3>Attraction Types</h3>
+      <p>
+        <b>Romantic</b>: THIS IS A PLACEHOLDER THIS IS A PLACEHOLDER THIS IS A
+        PLACEHOLDER
+      </p>
+      <p>
+        <b>Sexual</b>: THIS IS A PLACEHOLDER THIS IS A PLACEHOLDER THIS IS A
+        PLACEHOLDER
+      </p>
+      <p>
+        <b>Platonic</b>:THIS IS A PLACEHOLDER THIS IS A PLACEHOLDER THIS IS A
+        PLACEHOLDER
+      </p>
+    </div>
+    <div class="card">
+      <h3>Desire vs Attraction</h3>
+      <p>
+        <b>Attraction</b>: THIS IS A PLACEHOLDER THIS IS A PLACEHOLDER THIS IS A
+        PLACEHOLDER
+      </p>
+      <p>
+        <b>Desire</b>: THIS IS A PLACEHOLDER THIS IS A PLACEHOLDER THIS IS A
+        PLACEHOLDER
+      </p>
     </div>
   </div>
-</section>
+  <div class="more">
+    <p>
+      There are many other terms to know about! You can learn about them{" "}
+      <a href="/terms">here.</a>
+    </p>
+  </div>
+</div>
 
 <style>
   h2 {
     text-align: center;
     margin-bottom: var(--num-l);
     font-size: clamp(1.75em, 1em + 1vw, 2em);
-  }
-
-  section {
-    background-color: var(--clr-primary);
-    padding-block: var(--num-l);
   }
 
   .cards {
@@ -69,18 +64,15 @@ import LinkButton from "./linkButton.astro";
       auto-fit,
       minmax(max(350px, var(--columns)), 1fr)
     );
-    column-gap: var(--num-l);
-    row-gap: var(--num-m);
+    gap: var(--num-m) var(--num-l);
   }
 
   .card {
     display: flex;
     flex-direction: column;
     gap: var(--num-m);
-    background-color: var(--clr-secondary);
     padding: var(--num-m);
     border-radius: var(--num-s);
-    box-shadow: 3px 3px 5px rgb(0 0 0 / 0.5);
 
     > h3 {
       font-size: 1.5em;
@@ -93,5 +85,9 @@ import LinkButton from "./linkButton.astro";
     inline-size: 100%;
     padding-block: var(--num-l);
     gap: var(--num-m);
+
+    a {
+      color: var(--clr-text-accent);
+    }
   }
 </style>

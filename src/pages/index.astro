@@ -3,43 +3,61 @@ import Layout from "@layouts/Layout.astro";
 import AtAGlance from "@components/atAGlance.astro";
 import aceFlag from "@assets/images/AceFlagBlur.webp";
 import Faq from "@components/faq.astro";
+import Flags from "@components/flags.astro";
 ---
 
 <Layout>
-  <section style="padding: 0;">
-    <div class="header">
-      <div class="header-info">
-        <h1>Asexuality</h1>
-        <h2>What is it really?</h2>
-        <p>
-          Asexuality is an orientation which describes people who experience little to no sexual attraction towards other people. It does not always
-          mean a total lack of attraction, it can also apply to someone only feels limited attraction, or only experiences attraction in certain
-          cases.
-        </p>
+  <Flags />
+  <section class="header">
+    <div class="header-info">
+      <h1>Asexuality</h1>
+      <h2>What is it really?</h2>
+      <p>
+        Asexuality is an orientation which describes people who experience
+        little to no sexual attraction towards other people. It does not always
+        mean a total lack of attraction, it can also apply to someone only feels
+        limited attraction, or only experiences attraction in certain cases.
+      </p>
 
-        <p>Asexuality is not lack of libido, and it is not the choice to avoid sexual relationships.</p>
-        <p>Asexuality is a spectrum, and everyone will have a different experience and identity within this spectrum!</p>
-      </div>
+      <p>
+        Asexuality is not lack of libido, and it is not the choice to avoid
+        sexual relationships.
+      </p>
+      <p>
+        Asexuality is a spectrum, and everyone will have a different experience
+        and identity within this spectrum!
+      </p>
     </div>
   </section>
-  <AtAGlance />
-  <Faq />
+  <section>
+    <!-- AT A GLANCE -->
+    <AtAGlance />
+  </section>
+  <section class="faq">
+    <!-- FAQ -->
+    <Faq />
+  </section>
 </Layout>
 
 <style define:vars={{ flag: `url('${aceFlag.src}')` }}>
   .header {
-    --background-percent: 50%;
+    --background-percent: 10%;
 
     background:
-      linear-gradient(to right, var(--clr-background) var(--background-percent), oklch(from var(--clr-background) l c h / 0.5)), var(--flag);
+      linear-gradient(to bottom, var(--clr-background), transparent),
+      linear-gradient(
+        to top,
+        oklch(from var(--clr-background) l c h / 0.3),
+        transparent
+      ),
+      var(--flag);
     background-position: center;
     background-size: auto 100%;
     background-repeat: repeat-x;
   }
 
   .header-info {
-    inline-size: 50%;
-    display: grid;
+    margin-inline: auto;
     gap: clamp(var(--num-m), 1em + 1vw, var(--num-l));
     padding: var(--num-xl) 0;
 
@@ -51,6 +69,16 @@ import Faq from "@components/faq.astro";
     > h2 {
       font-size: 1.75em;
     }
+
+    p {
+      text-shadow: 2px 2px 2px black;
+    }
+
+    @container (inline-size > 900px) {
+      > p {
+        max-inline-size: 60%;
+      }
+    }
   }
 
   @container (inline-size <= 900px) {
@@ -61,5 +89,9 @@ import Faq from "@components/faq.astro";
     .header-info {
       inline-size: auto;
     }
+  }
+
+  .faq {
+    background-color: var(--clr-primary);
   }
 </style>

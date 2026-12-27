@@ -18,7 +18,7 @@ const termCards = [
   {
     term: "Placeholder 3",
     descripton: [
-      "Placeholder text Placeholder text Placeholder text Placeholder text ",
+      "<b>Placeholder text Placeholder text Placeholder text Placeholder text </b>",
     ],
   },
 ];
@@ -51,16 +51,14 @@ const identities = [
         Terms you should know
       </h1>
       <div class="terms">
-        {
-          termCards.map((term) => (
-            <div class="term-card">
-              <h2>{term.term}</h2>
-              {term.descripton.map((desc) => (
-                <p>{desc}</p>
-              ))}
-            </div>
-          ))
-        }
+        {termCards.map((term) => (
+          <div class="term-card">
+            <h2>{term.term}</h2>
+            {term.descripton.map((desc) => (
+              <div set:html={desc} />
+            ))}
+          </div>
+        ))}
       </div>
     </div>
   </section>
