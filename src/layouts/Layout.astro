@@ -18,4 +18,12 @@ import Footer from "@components/footer.astro";
     </main>
     <Footer />
   </body>
+
+  <script>
+    const body = document.querySelector("body");
+    const theme = sessionStorage.getItem("theme");
+    if (theme && body) {
+      body.setAttribute("data-theme", theme);
+    }
+  </script>
 </html>

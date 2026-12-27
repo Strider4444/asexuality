@@ -1,0 +1,52 @@
+<button class="mode-toggle-switch">
+  <span class="mode-toggle-sun">☼</span>
+  <span class="mode-toggle-moon">☽</span>
+</button>
+
+<style>
+  button {
+    font-size: 1.75em;
+    display: grid;
+    place-items: center;
+  }
+
+  body[data-theme="dark"] {
+    .mode-toggle-sun {
+      display: block;
+    }
+    .mode-toggle-moon {
+      display: none;
+    }
+  }
+
+  body[data-theme="light"] {
+    .mode-toggle-sun {
+      display: none;
+    }
+    .mode-toggle-moon {
+      display: block;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const button = document.querySelector(".mode-toggle-switch");
+    const body = document.querySelector("body");
+
+    button?.addEventListener("click", () => {
+      const theme = sessionStorage.getItem("theme");
+
+      if (!body || !button) return false;
+
+      if (theme != "light") {
+        body.setAttribute("data-theme", "light");
+        sessionStorage.setItem("theme", "light");
+      }
+      if (theme != "dark") {
+        body.setAttribute("data-theme", "dark");
+        sessionStorage.setItem("theme", "dark");
+      }
+    });
+  });
+</script>

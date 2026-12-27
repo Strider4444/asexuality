@@ -31,6 +31,14 @@ body {
   color-scheme: light dark;
   inline-size: 100dvw;
   block-size: 100dvh;
+
+  &[data-theme="light"]{
+    color-scheme: light;
+  }
+
+  &[data-theme="dark"]{
+    color-scheme: dark;
+  }
 }
 
 body {
